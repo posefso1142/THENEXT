@@ -1,0 +1,10 @@
+/* Page-specific styles for Policy page */
+.placeholder-box {
+  width: 100%;
+  padding: 56px 28px;
+  border-radius: 28px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-crystal);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+}

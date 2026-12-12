@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('next-party-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สมาชิกในพรรค — NEW ERA X TOGETHER</title>
+  <link rel="icon" type="image/png" href="../assets/logo-next.png" />
+  <link rel="apple-touch-icon" href="../assets/logo-next.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/members.css" />
+</head>
+<body>
+  <header class="navbar" role="banner">
+    <button type="button" id="nav-hamburger" class="nav-hamburger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobile-nav-drawer">
+      <span class="hamburger-lines" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="hamburger-text">เมนู</span>
+    </button>
+
+    <nav class="nav-pill-bar" aria-label="เมนูหลัก">
+      <span class="nav-sliding-indicator" aria-hidden="true"></span>
+
+      <a href="../#home" class="nav-pill-link" data-nav="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20h14V9.5"></path>
+        </svg>
+        <span>หน้าหลัก</span>
+      </a>
+
+      <a href="./" class="nav-pill-link is-active" data-nav="members" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>สมาชิก</span>
+      </a>
+
+      <a href="../policy/" class="nav-pill-link" data-nav="policy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+        <span>นโยบาย</span>
+      </a>
+
+      <a href="../contact/" class="nav-pill-link" data-nav="contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>ช่องทางการติดต่อ</span>
+      </a>
+
+      <a href="../admin/" class="nav-pill-link" data-nav="admin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>ติดต่อแอดมิน</span>
+      </a>
+    </nav>
+
+    <div class="nav-right-group">
+      <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="เปลี่ยนเป็นโหมดมืด">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <span id="theme-label" class="theme-label">มืด</span>
+      </button>
+
+      <a href="../#home" class="nav-brand-logo" aria-label="กลับหน้าหลักพรรค NEXT">
+        <img src="../assets/logo-next.png" alt="โลโก้พรรค NEXT — New era X together" />
+      </a>
+    </div>
+  </header>
+
+  <div id="mobile-nav-drawer" class="mobile-nav-drawer" aria-hidden="true">
+    <nav class="mobile-drawer-card" aria-label="เมนูนำทางมือถือ">
+      <div class="drawer-header">
+        <span class="drawer-title">เมนูนำทาง</span>
+        <button type="button" class="drawer-close-btn" data-close-drawer aria-label="ปิดเมนู">✕</button>
+      </div>
+      <a href="../#home" class="mobile-drawer-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
+        <span>หน้าหลัก</span>
+      </a>
+      <a href="./" class="mobile-drawer-link is-active" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <span>สมาชิก</span>
+      </a>
+      <a href="../policy/" class="mobile-drawer-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        <span>นโยบาย</span>
+      </a>
+      <a href="../contact/" class="mobile-drawer-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        <span>ช่องทางการติดต่อ</span>
+      </a>
+      <a href="../admin/" class="mobile-drawer-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <span>ติดต่อแอดมิน</span>
+      </a>
+    </nav>
+  </div>
+
+  <main class="subpage-stage">
+    <div class="ambient-atmosphere" aria-hidden="true">
+      <div class="aurora-mesh"></div>
+      <div class="orb orb-royal"></div>
+      <div class="orb orb-gold"></div>
+      <div class="orb orb-pearl"></div>
+    </div>
+
+    <div class="members-container">
+      <section class="members-hero-banner" aria-label="แบนเนอร์สมาชิกในพรรค">
+        <div class="hero-banner-frame">
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcset="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='1080' height='960' viewBox='0 0 1080 960'><defs><linearGradient id='hm' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='%2309142e'/><stop offset='100%' stop-color='%23173473'/></linearGradient></defs><rect width='1080' height='960' rx='36' fill='url(%23hm)' stroke='%237dd3fc' stroke-opacity='0.35' stroke-width='3' stroke-dasharray='14 10'/><text x='540' y='190' text-anchor='middle' fill='%23ffffff' font-family='Prompt, Noto Sans Thai, sans-serif' font-size='96' font-weight='900'>สมาชิกในพรรค</text><text x='540' y='470' text-anchor='middle' fill='%237dd3fc' font-family='Noto Sans Thai, sans-serif' font-size='34' font-weight='700'>พื้นที่วางรูปหมู่รวม (สำหรับโทรศัพท์)</text><text x='540' y='525' text-anchor='middle' fill='%23bae6fd' font-family='Plus Jakarta Sans, Noto Sans Thai, sans-serif' font-size='28'>ขนาดแนะนำ: 1080 × 960 px (PNG พื้นใส)</text><text x='540' y='575' text-anchor='middle' fill='%23e0f2fe' font-family='Noto Sans Thai, sans-serif' font-size='24'>ไฟล์: assets/members-hero-mobile.png</text></svg>"
+            />
+            <img
+              class="hero-banner-img"
+              src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='1600' height='720' viewBox='0 0 1600 720'><defs><linearGradient id='hd' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='%2309142e'/><stop offset='100%' stop-color='%23173473'/></linearGradient></defs><rect width='1600' height='720' rx='36' fill='url(%23hd)' stroke='%237dd3fc' stroke-opacity='0.35' stroke-width='3' stroke-dasharray='14 10'/><text x='800' y='175' text-anchor='middle' fill='%23ffffff' font-family='Prompt, Noto Sans Thai, sans-serif' font-size='124' font-weight='900' letter-spacing='2'>สมาชิกในพรรค</text><text x='800' y='395' text-anchor='middle' fill='%237dd3fc' font-family='Noto Sans Thai, sans-serif' font-size='32' font-weight='700'>พื้นที่วางรูปหมู่สมาชิกทั้งพรรค (สำหรับคอมพิวเตอร์ / iPad)</text><text x='800' y='448' text-anchor='middle' fill='%23bae6fd' font-family='Plus Jakarta Sans, Noto Sans Thai, sans-serif' font-size='26'>ขนาดแนะนำ: 1600 × 720 px (สัดส่วน 20:9 • เซฟเป็น PNG พื้นใส)</text><text x='800' y='495' text-anchor='middle' fill='%23e0f2fe' font-family='Noto Sans Thai, sans-serif' font-size='22'>แทนที่ src ด้วยไฟล์: assets/members-hero-desktop.png</text></svg>"
+              alt="สมาชิกในพรรค NEW ERA X TOGETHER"
+            />
+          </picture>
+        </div>
+      </section>
+
+      <div class="dept-section-header">
+        <span class="subpage-kicker">NEXT OFFICIAL</span>
+        <h1 class="dept-heading">สมาชิก พรรค NEXT</h1>
+        <p class="dept-subheading">กดปุ่มเพื่อดูสมาชิกในแต่ละฝ่าย</p>
+      </div>
+
+      <section class="dept-grid" aria-label="รายชื่อฝ่ายในพรรค">
+        <article class="dept-card">
+          <div class="dept-photo-slot">
+            <img src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='800' height='520' viewBox='0 0 800 520'><rect x='40' y='30' width='720' height='480' rx='28' fill='%2309142e' fill-opacity='0.82' stroke='%237dd3fc' stroke-opacity='0.4' stroke-width='2' stroke-dasharray='10 8'/><text x='400' y='245' text-anchor='middle' fill='%237dd3fc' font-family='Noto Sans Thai, sans-serif' font-size='26' font-weight='700'>รูปสมาชิกฝ่ายบริหาร (PNG พื้นใส)</text><text x='400' y='290' text-anchor='middle' fill='%23bae6fd' font-family='Plus Jakarta Sans, sans-serif' font-size='22'>800 × 520 px</text></svg>" alt="สมาชิกฝ่ายบริหาร" />
+          </div>
+          <button type="button" class="dept-pill-btn" data-dept="admin">
+            <span class="dept-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </span>
+            <span class="dept-btn-text">
+              <span class="dept-name">ฝ่ายบริหาร</span>
+              <span class="dept-hint">กดเพื่อดูรายชื่อสมาชิกในฝ่าย</span>
+            </span>
+            <span class="dept-arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <article class="dept-card">
+          <div class="dept-photo-slot">
+            <img src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='800' height='520' viewBox='0 0 800 520'><rect x='40' y='30' width='720' height='480' rx='28' fill='%2309142e' fill-opacity='0.82' stroke='%237dd3fc' stroke-opacity='0.4' stroke-width='2' stroke-dasharray='10 8'/><text x='400' y='245' text-anchor='middle' fill='%237dd3fc' font-family='Noto Sans Thai, sans-serif' font-size='26' font-weight='700'>รูปสมาชิกฝ่ายกิจกรรม (PNG พื้นใส)</text><text x='400' y='290' text-anchor='middle' fill='%23bae6fd' font-family='Plus Jakarta Sans, sans-serif' font-size='22'>800 × 520 px</text></svg>" alt="สมาชิกฝ่ายกิจกรรม" />
+          </div>
+          <button type="button" class="dept-pill-btn" data-dept="activity">
+            <span class="dept-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            </span>
+            <span class="dept-btn-text">
+              <span class="dept-name">ฝ่ายกิจกรรม</span>
+              <span class="dept-hint">กดเพื่อดูรายชื่อสมาชิกในฝ่าย</span>
+            </span>
+            <span class="dept-arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <article class="dept-card">
+          <div class="dept-photo-slot">
+            <img src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='800' height='520' viewBox='0 0 800 520'><rect x='40' y='30' width='720' height='480' rx='28' fill='%2309142e' fill-opacity='0.82' stroke='%237dd3fc' stroke-opacity='0.4' stroke-width='2' stroke-dasharray='10 8'/><text x='400' y='245' text-anchor='middle' fill='%237dd3fc' font-family='Noto Sans Thai, sans-serif' font-size='26' font-weight='700'>รูปสมาชิกฝ่ายอาคารฯ (PNG พื้นใส)</text><text x='400' y='290' text-anchor='middle' fill='%23bae6fd' font-family='Plus Jakarta Sans, sans-serif' font-size='22'>800 × 520 px</text></svg>" alt="สมาชิกฝ่ายอาคารและสถานที่" />
+          </div>
+          <button type="button" class="dept-pill-btn" data-dept="building">
+            <span class="dept-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="9.01" y2="6"/><line x1="15" y1="6" x2="15.01" y2="6"/><line x1="9" y1="10" x2="9.01" y2="10"/><line x1="15" y1="10" x2="15.01" y2="10"/><path d="M9 22v-4h6v4"/></svg>
+            </span>
+            <span class="dept-btn-text">
+              <span class="dept-name">ฝ่ายอาคารและสถานที่</span>
+              <span class="dept-hint">กดเพื่อดูรายชื่อสมาชิกในฝ่าย</span>
+            </span>
+            <span class="dept-arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <article class="dept-card">
+          <div class="dept-photo-slot">
+            <img src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='800' height='520' viewBox='0 0 800 520'><rect x='40' y='30' width='720' height='480' rx='28' fill='%2309142e' fill-opacity='0.82' stroke='%237dd3fc' stroke-opacity='0.4' stroke-width='2' stroke-dasharray='10 8'/><text x='400' y='245' text-anchor='middle' fill='%237dd3fc' font-family='Noto Sans Thai, sans-serif' font-size='26' font-weight='700'>รูปสมาชิกฝ่ายสารวัตรฯ (PNG พื้นใส)</text><text x='400' y='290' text-anchor='middle' fill='%23bae6fd' font-family='Plus Jakarta Sans, sans-serif' font-size='22'>800 × 520 px</text></svg>" alt="สมาชิกฝ่ายสารวัตรนักเรียน" />
+          </div>
+          <button type="button" class="dept-pill-btn" data-dept="inspector">
+            <span class="dept-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <span class="dept-btn-text">
+              <span class="dept-name">ฝ่ายสารวัตรนักเรียน</span>
+              <span class="dept-hint">กดเพื่อดูรายชื่อสมาชิกในฝ่าย</span>
+            </span>
+            <span class="dept-arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <article class="dept-card">
+          <div class="dept-photo-slot">
+            <img src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='800' height='520' viewBox='0 0 800 520'><rect x='40' y='30' width='720' height='480' rx='28' fill='%2309142e' fill-opacity='0.82' stroke='%237dd3fc' stroke-opacity='0.4' stroke-width='2' stroke-dasharray='10 8'/><text x='400' y='245' text-anchor='middle' fill='%237dd3fc' font-family='Noto Sans Thai, sans-serif' font-size='26' font-weight='700'>รูปสมาชิกฝ่ายวิชาการ (PNG พื้นใส)</text><text x='400' y='290' text-anchor='middle' fill='%23bae6fd' font-family='Plus Jakarta Sans, sans-serif' font-size='22'>800 × 520 px</text></svg>" alt="สมาชิกฝ่ายวิชาการ" />
+          </div>
+          <button type="button" class="dept-pill-btn" data-dept="academic">
+            <span class="dept-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <span class="dept-btn-text">
+              <span class="dept-name">ฝ่ายวิชาการ</span>
+              <span class="dept-hint">กดเพื่อดูรายชื่อสมาชิกในฝ่าย</span>
+            </span>
+            <span class="dept-arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <article class="dept-card">
+          <div class="dept-photo-slot">
+            <img src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='800' height='520' viewBox='0 0 800 520'><rect x='40' y='30' width='720' height='480' rx='28' fill='%2309142e' fill-opacity='0.82' stroke='%237dd3fc' stroke-opacity='0.4' stroke-width='2' stroke-dasharray='10 8'/><text x='400' y='245' text-anchor='middle' fill='%237dd3fc' font-family='Noto Sans Thai, sans-serif' font-size='26' font-weight='700'>รูปสมาชิกฝ่ายประชาสัมพันธ์ (PNG พื้นใส)</text><text x='400' y='290' text-anchor='middle' fill='%23bae6fd' font-family='Plus Jakarta Sans, sans-serif' font-size='22'>800 × 520 px</text></svg>" alt="สมาชิกฝ่ายประชาสัมพันธ์" />
+          </div>
+          <button type="button" class="dept-pill-btn" data-dept="pr">
+            <span class="dept-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            </span>
+            <span class="dept-btn-text">
+              <span class="dept-name">ฝ่ายประชาสัมพันธ์</span>
+              <span class="dept-hint">กดเพื่อดูรายชื่อสมาชิกในฝ่าย</span>
+            </span>
+            <span class="dept-arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <article class="dept-card">
+          <div class="dept-photo-slot">
+            <img src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='800' height='520' viewBox='0 0 800 520'><rect x='40' y='30' width='720' height='480' rx='28' fill='%2309142e' fill-opacity='0.82' stroke='%237dd3fc' stroke-opacity='0.4' stroke-width='2' stroke-dasharray='10 8'/><text x='400' y='245' text-anchor='middle' fill='%237dd3fc' font-family='Noto Sans Thai, sans-serif' font-size='26' font-weight='700'>รูปสมาชิกฝ่ายชุมชนสัมพันธ์ (PNG พื้นใส)</text><text x='400' y='290' text-anchor='middle' fill='%23bae6fd' font-family='Plus Jakarta Sans, sans-serif' font-size='22'>800 × 520 px</text></svg>" alt="สมาชิกฝ่ายชุมชนสัมพันธ์" />
+          </div>
+          <button type="button" class="dept-pill-btn" data-dept="community">
+            <span class="dept-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="dept-btn-text">
+              <span class="dept-name">ฝ่ายชุมชนสัมพันธ์</span>
+              <span class="dept-hint">กดเพื่อดูรายชื่อสมาชิกในฝ่าย</span>
+            </span>
+            <span class="dept-arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <article class="dept-card">
+          <div class="dept-photo-slot">
+            <img src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='800' height='520' viewBox='0 0 800 520'><rect x='40' y='30' width='720' height='480' rx='28' fill='%2309142e' fill-opacity='0.82' stroke='%237dd3fc' stroke-opacity='0.4' stroke-width='2' stroke-dasharray='10 8'/><text x='400' y='245' text-anchor='middle' fill='%237dd3fc' font-family='Noto Sans Thai, sans-serif' font-size='26' font-weight='700'>รูปสมาชิกฝ่ายปฏิคม (PNG พื้นใส)</text><text x='400' y='290' text-anchor='middle' fill='%23bae6fd' font-family='Plus Jakarta Sans, sans-serif' font-size='22'>800 × 520 px</text></svg>" alt="สมาชิกฝ่ายปฏิคม" />
+          </div>
+          <button type="button" class="dept-pill-btn" data-dept="hospitality">
+            <span class="dept-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </span>
+            <span class="dept-btn-text">
+              <span class="dept-name">ฝ่ายปฏิคม</span>
+              <span class="dept-hint">กดเพื่อดูรายชื่อสมาชิกในฝ่าย</span>
+            </span>
+            <span class="dept-arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+      </section>
+
+      <div class="members-bottom-bar">
+        <a href="../#home" class="back-home-btn">← กลับหน้าหลัก</a>
+      </div>
+
+      <footer class="site-credit-footer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M14.83 14.83a4 4 0 1 1 0-5.66"></path>
+        </svg>
+        <span>2026–2027 NEW ERA X TOGETHER. All rights reserved.</span>
+      </footer>
+    </div>
+  </main>
+
+  <div id="dept-modal" class="dept-modal" aria-hidden="true" role="dialog" aria-labelledby="modal-dept-title">
+    <div class="dept-modal-backdrop" data-close-modal></div>
+    <div class="dept-modal-panel">
+      <div class="dept-modal-head">
+        <div>
+          <span class="dept-modal-kicker">DEPARTMENT ROSTER</span>
+          <h2 id="modal-dept-title" class="dept-modal-title">รายชื่อสมาชิก</h2>
+        </div>
+        <button type="button" class="dept-modal-close" aria-label="ปิดหน้าต่าง" data-close-modal>✕</button>
+      </div>
+      <p id="modal-dept-desc" class="dept-modal-desc"></p>
+      <ul id="modal-member-list" class="modal-member-list"></ul>
+    </div>
+  </div>
+
+  <script src="../js/script.js"></script>
+  <script>
+    const DEPT_DATA = {
+      admin: {
+        title: 'ฝ่ายบริหาร',
+        desc: 'วางแผนยุทธศาสตร์ ประสานงานภาพรวม และขับเคลื่อนการดำเนินงานของสภานักเรียน',
+        members: [
+          { role: 'ประธานพรรค', name: 'ชื่อ - นามสกุล ประธานพรรค', classRoom: 'ม.5/...' },
+          { role: 'รองประธานพรรค คนที่ 1', name: 'ชื่อ - นามสกุล รองประธาน 1', classRoom: 'ม.5/...' },
+          { role: 'รองประธานพรรค คนที่ 2', name: 'ชื่อ - นามสกุล รองประธาน 2', classRoom: 'ม.5/...' },
+          { role: 'เลขานุการ', name: 'ชื่อ - นามสกุล เลขานุการ', classRoom: 'ม.5/...' },
+          { role: 'เหรัญญิก', name: 'ชื่อ - นามสกุล เหรัญญิก', classRoom: 'ม.5/...' }
+        ]
+      },
+      activity: {
+        title: 'ฝ่ายกิจกรรม',
+        desc: 'ออกแบบและจัดกิจกรรมสร้างสรรค์ กีฬาสี งานเทศกาล และพื้นที่แสดงออกของนักเรียน',
+        members: [
+          { role: 'หัวหน้าฝ่ายกิจกรรม', name: 'ชื่อ - นามสกุล หัวหน้าฝ่าย', classRoom: 'ม.5/...' },
+          { role: 'คณะทำงานฝ่ายกิจกรรม', name: 'ชื่อ - นามสกุล สมาชิก 1', classRoom: 'ม.4/...' },
+          { role: 'คณะทำงานฝ่ายกิจกรรม', name: 'ชื่อ - นามสกุล สมาชิก 2', classRoom: 'ม.4/...' }
+        ]
+      },
+      building: {
+        title: 'ฝ่ายอาคารและสถานที่',
+        desc: 'ดูแลความพร้อมของสถานที่ อุปกรณ์ ระบบเสียง-เวที และสิ่งแวดล้อมภายในโรงเรียน',
+        members: [
+          { role: 'หัวหน้าฝ่ายอาคารและสถานที่', name: 'ชื่อ - นามสกุล หัวหน้าฝ่าย', classRoom: 'ม.5/...' },
+          { role: 'คณะทำงานฝ่ายอาคารฯ', name: 'ชื่อ - นามสกุล สมาชิก 1', classRoom: 'ม.4/...' },
+          { role: 'คณะทำงานฝ่ายอาคารฯ', name: 'ชื่อ - นามสกุล สมาชิก 2', classRoom: 'ม.4/...' }
+        ]
+      },
+      inspector: {
+        title: 'ฝ่ายสารวัตรนักเรียน',
+        desc: 'ส่งเสริมระเบียบวินัย ความปลอดภัย และช่วยอำนวยความสะดวกให้นักเรียนในทุกช่วงเวลา',
+        members: [
+          { role: 'หัวหน้าฝ่ายสารวัตรนักเรียน', name: 'ชื่อ - นามสกุล หัวหน้าฝ่าย', classRoom: 'ม.5/...' },
+          { role: 'คณะทำงานฝ่ายสารวัตรฯ', name: 'ชื่อ - นามสกุล สมาชิก 1', classRoom: 'ม.4/...' },
+          { role: 'คณะทำงานฝ่ายสารวัตรฯ', name: 'ชื่อ - นามสกุล สมาชิก 2', classRoom: 'ม.4/...' }
+        ]
+      },
+      academic: {
+        title: 'ฝ่ายวิชาการ',
+        desc: 'สนับสนุนการเรียนรู้ โครงการติวเข้ม แนะแนวการศึกษา และพัฒนาทักษะทางวิชาการ',
+        members: [
+          { role: 'หัวหน้าฝ่ายวิชาการ', name: 'ชื่อ - นามสกุล หัวหน้าฝ่าย', classRoom: 'ม.5/...' },
+          { role: 'คณะทำงานฝ่ายวิชาการ', name: 'ชื่อ - นามสกุล สมาชิก 1', classRoom: 'ม.4/...' },
+          { role: 'คณะทำงานฝ่ายวิชาการ', name: 'ชื่อ - นามสกุล สมาชิก 2', classRoom: 'ม.4/...' }
+        ]
+      },
+      pr: {
+        title: 'ฝ่ายประชาสัมพันธ์',
+        desc: 'ผลิตสื่อกราฟิก วิดีโอ ถ่ายภาพ และสื่อสารข้อมูลข่าวสารของสภานักเรียนสู่ทุกคน',
+        members: [
+          { role: 'หัวหน้าฝ่ายประชาสัมพันธ์', name: 'ชื่อ - นามสกุล หัวหน้าฝ่าย', classRoom: 'ม.5/...' },
+          { role: 'คณะทำงานฝ่ายประชาสัมพันธ์', name: 'ชื่อ - นามสกุล สมาชิก 1', classRoom: 'ม.4/...' },
+          { role: 'คณะทำงานฝ่ายประชาสัมพันธ์', name: 'ชื่อ - นามสกุล สมาชิก 2', classRoom: 'ม.4/...' }
+        ]
+      },
+      community: {
+        title: 'ฝ่ายชุมชนสัมพันธ์',
+        desc: 'เชื่อมโยงความร่วมมือระหว่างโรงเรียน ชุมชน และกิจกรรมจิตอาสาเพื่อสังคม',
+        members: [
+          { role: 'หัวหน้าฝ่ายชุมชนสัมพันธ์', name: 'ชื่อ - นามสกุล หัวหน้าฝ่าย', classRoom: 'ม.5/...' },
+          { role: 'คณะทำงานฝ่ายชุมชนสัมพันธ์', name: 'ชื่อ - นามสกุล สมาชิก 1', classRoom: 'ม.4/...' },
+          { role: 'คณะทำงานฝ่ายชุมชนสัมพันธ์', name: 'ชื่อ - นามสกุล สมาชิก 2', classRoom: 'ม.4/...' }
+        ]
+      },
+      hospitality: {
+        title: 'ฝ่ายปฏิคม',
+        desc: 'ต้อนรับแขกผู้มาเยือน ประสานงานพิธีการ และดูแลความเรียบร้อยในงานสำคัญ',
+        members: [
+          { role: 'หัวหน้าฝ่ายปฏิคม', name: 'ชื่อ - นามสกุล หัวหน้าฝ่าย', classRoom: 'ม.5/...' },
+          { role: 'คณะทำงานฝ่ายปฏิคม', name: 'ชื่อ - นามสกุล สมาชิก 1', classRoom: 'ม.4/...' },
+          { role: 'คณะทำงานฝ่ายปฏิคม', name: 'ชื่อ - นามสกุล สมาชิก 2', classRoom: 'ม.4/...' }
+        ]
+      }
+    };
+
+    const modal = document.getElementById('dept-modal');
+    const modalTitle = document.getElementById('modal-dept-title');
+    const modalDesc = document.getElementById('modal-dept-desc');
+    const modalList = document.getElementById('modal-member-list');
+
+    document.querySelectorAll('.dept-pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dept = DEPT_DATA[btn.dataset.dept];
+        if (!dept) return;
+
+        modalTitle.textContent = dept.title;
+        modalDesc.textContent = dept.desc;
+        modalList.innerHTML = dept.members
+          .map(
+            (m, i) => `
+            <li class="modal-member-item">
+              <span class="member-index">${String(i + 1).padStart(2, '0')}</span>
+              <div class="member-detail">
+                <span class="member-name">${m.name}</span>
+                <span class="member-role">${m.role}</span>
+              </div>
+              <span class="member-class">${m.classRoom}</span>
+            </li>`
+          )
+          .join('');
+
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach((el) => {
+      el.addEventListener('click', () => {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    });
+  </script>
+</body>
+</html>
